@@ -46,6 +46,14 @@ describe('Speed bonuses should be added when', () => {
     expect(getFleetSpeed(fleet, { combustion: 6 })).toBe(12000);
   });
 
+  it('Life form shares add up without floating point noise', () => {
+    // Deathstar, base 100: General 100 % grown by a 20 % upgrade, plus 10 %.
+    // 1.2 + 0.1 is 1.3000000000000003, and 100 * 2.3 lands on 229.999…
+    expect(getShipSpeed(DESTROYABLE[8], {}, 1.2 + 0.1)).toBe(230);
+    // A real fraction is still cut down.
+    expect(getShipSpeed(DESTROYABLE[8], {}, 0.1235)).toBe(112);
+  });
+
   it('The bonus is not a number', () => {
     expect(() => getShipSpeed(DESTROYABLE[11], {}, -1)).toThrow('speed bonus must be a number >= 0');
   });

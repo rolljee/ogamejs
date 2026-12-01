@@ -40,7 +40,11 @@ function assertBonus(bonus) {
 
 function speedWith(baseSpeed, drive, drives, bonus) {
   // eslint-disable-next-line security/detect-object-injection -- drive is a known key
-  return Math.floor(baseSpeed * (1 + DRIVE_BONUS[drive] * driveLevel(drives, drive) + bonus));
+  const speed = baseSpeed * (1 + DRIVE_BONUS[drive] * driveLevel(drives, drive) + bonus);
+
+  // Shares like 1.2 + 0.1 are not exact in binary: 100 * 2.3 lands on
+  // 229.999…, which a bare floor would turn into 229. Trim the noise first.
+  return Math.floor(Math.round(speed * 1e6) / 1e6);
 }
 
 /**
