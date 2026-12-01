@@ -1,3 +1,10 @@
+## [4.3.1](https://github.com/rolljee/ogamejs/compare/v4.3.0...v4.3.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **fleets:** floor ship speeds without floating point noise ([1a4bce2](https://github.com/rolljee/ogamejs/commit/1a4bce2b823c0d93d25c8dd0ca2318ff539a8590))
+
 # [4.3.0](https://github.com/rolljee/ogamejs/compare/v4.2.0...v4.3.0) (2026-11-04)
 
 
